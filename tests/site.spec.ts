@@ -32,6 +32,103 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe('round trip', () => {
+  test('Earth View landing page is complete, responsive, and does not load third-party resources', async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    const thirdPartyRequests: string[] = [];
+    page.on('request', (request) => {
+      const url = new URL(request.url());
+      if (!['127.0.0.1', 'localhost'].includes(url.hostname)) thirdPartyRequests.push(request.url());
+    });
+
+    const response = await page.goto('/earthview/');
+    expect(response?.status()).toBe(200);
+    await expect(page).toHaveTitle('Earth View NRT · Satellite Imagery for iPhone');
+    await expect(page.getByRole('heading', { level: 1, name: 'Explore Earth on one shared map.' })).toBeVisible();
+    await expect(page.locator('link[rel="stylesheet"]')).toHaveCount(0);
+    await expect(page.locator('script[src]')).toHaveCount(0);
+    await expect(page.getByText('Available on the App Store')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'View on the App Store' })).toHaveAttribute(
+      'href',
+      'https://apps.apple.com/us/app/earth-view-nrt/id6839426070',
+    );
+    await expect(page.getByRole('heading', { name: 'Different observations, one geographic frame.' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Support', exact: true }).first()).toHaveAttribute('href', '/support.html');
+    await expect(page.getByRole('link', { name: 'Privacy', exact: true }).first()).toHaveAttribute('href', '/privacy.html');
+    await expect(page.getByRole('img', { name: /expanded shared map/ })).toBeVisible();
+    for (const image of await page.locator('img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((element) => element.complete && element.naturalWidth > 0)).toBe(true);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(PHONE.width);
+    expect(thirdPartyRequests).toEqual([]);
+
+    const privateAsset = await page.request.get('/_earthview/index-page.data');
+    expect(privateAsset.status()).toBe(404);
+
+    const accessibilityScanResults = await new AxeBuilder({ page }).analyze();
+    expect(accessibilityScanResults.violations).toEqual([]);
+  });
+
+  test('privacy policy is complete, responsive, and does not load third-party resources', async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    const thirdPartyRequests: string[] = [];
+    page.on('request', (request) => {
+      const url = new URL(request.url());
+      if (!['127.0.0.1', 'localhost'].includes(url.hostname)) thirdPartyRequests.push(request.url());
+    });
+
+    const response = await page.goto('/privacy.html');
+    expect(response?.status()).toBe(200);
+    await expect(page).toHaveTitle('Earth View NRT Privacy Policy');
+    await expect(page.getByRole('heading', { level: 1, name: 'Earth View NRT' })).toBeVisible();
+    await expect(page.getByText('No accounts. No ads. No analytics. No tracking.')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Your choices and deletion' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'earthview@brentstees.com' }).first()).toHaveAttribute(
+      'href',
+      'mailto:earthview@brentstees.com',
+    );
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(PHONE.width);
+    expect(thirdPartyRequests).toEqual([]);
+
+    const privateAsset = await page.request.get('/_earthview/privacy-policy.data');
+    expect(privateAsset.status()).toBe(404);
+
+    const accessibilityScanResults = await new AxeBuilder({ page }).analyze();
+    expect(accessibilityScanResults.violations).toEqual([]);
+  });
+
+  test('Earth View support is complete, responsive, and does not load third-party resources', async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    const thirdPartyRequests: string[] = [];
+    page.on('request', (request) => {
+      const url = new URL(request.url());
+      if (!['127.0.0.1', 'localhost'].includes(url.hostname)) thirdPartyRequests.push(request.url());
+    });
+
+    const response = await page.goto('/support.html');
+    expect(response?.status()).toBe(200);
+    await expect(page).toHaveTitle('Earth View NRT Support');
+    await expect(page.getByRole('heading', { level: 1, name: 'Earth View support' })).toBeVisible();
+    await expect(page.getByText('Show this area', { exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Missing or unavailable imagery' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Earth View Privacy Policy' })).toHaveAttribute(
+      'href',
+      'https://earthview.brentstees.com/privacy.html',
+    );
+    await expect(page.getByRole('link', { name: 'earthview@brentstees.com' }).first()).toHaveAttribute(
+      'href',
+      'mailto:earthview@brentstees.com',
+    );
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(PHONE.width);
+    expect(thirdPartyRequests).toEqual([]);
+
+    const privateAsset = await page.request.get('/_earthview/support-page.data');
+    expect(privateAsset.status()).toBe(404);
+
+    const accessibilityScanResults = await new AxeBuilder({ page }).analyze();
+    expect(accessibilityScanResults.violations).toEqual([]);
+  });
+
   test('homepage → digest → issue → digest → homepage', async ({ page, request }) => {
     const [latest] = await issues(request);
     await page.goto('/');

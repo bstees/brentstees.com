@@ -23,3 +23,27 @@ if (missing.status !== 404) throw new Error('Production missing-page check faile
 const www = await fetch('https://www.brentstees.com/', { redirect: 'manual', signal: AbortSignal.timeout(15000) });
 if (www.status !== 301 || www.headers.get('location') !== `${base}/`) throw new Error('Production canonical redirect check failed');
 console.log('Production commit, homepage, 404 and canonical redirect verified.');
+
+const earthViewPages = [
+  ['/', 'Earth View NRT · Satellite Imagery for iPhone'],
+  ['/privacy.html', 'Earth View NRT Privacy Policy'],
+  ['/support.html', 'Earth View NRT Support'],
+];
+for (let attempt = 0; ; attempt++) {
+  try {
+    await Promise.all(earthViewPages.map(async ([path, title]) => {
+      const page = await fetch(`https://earthview.brentstees.com${path}`, {
+        redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(10000),
+      });
+      if (page.status !== 200 || !page.headers.get('content-type')?.startsWith('text/html') ||
+          !(await page.text()).includes(`<title>${title}</title>`)) {
+        throw new Error(`Unexpected Earth View page at ${path}`);
+      }
+    }));
+    console.log('Earth View landing, privacy, and support pages verified.');
+    break;
+  } catch (error) {
+    if (attempt >= 11) throw new Error('Earth View production check failed; inspect the hostname binding and assets.', { cause: error });
+    await new Promise(resolve => setTimeout(resolve, 5000));
+  }
+}
