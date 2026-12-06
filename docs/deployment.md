@@ -3,7 +3,8 @@
 The existing `CI` workflow verifies digest content, builds the site and runs the
 full Playwright suite. A successful **push to main** (including a merged PR)
 then deploys the verified build to the existing Cloudflare Worker
-`brentstees-com`, serving `brentstees.com` and `www.brentstees.com`.
+`brentstees-com`, serving `brentstees.com`, `www.brentstees.com`, and the Earth View NRT
+landing, support, and privacy pages on `earthview.brentstees.com`.
 Pull requests and other branches never deploy or receive Cloudflare credentials.
 Direct pushes to main deploy too; use repository branch rules if merges must be
 the only way to update main. This change does not modify branch rules.
@@ -21,7 +22,7 @@ its permissions before accepting them. For this static Worker, remove the
 template's unrelated Workers KV Storage, Workers R2 Storage and Workers Tail
 permissions. Retain Workers Scripts Write and Account Settings Read for the
 selected account, and Workers Routes Write for only the site's zone because
-Wrangler manages the two configured custom domains. Where Cloudflare offers
+Wrangler manages the configured custom domains. Where Cloudflare offers
 per-Worker scopes, prefer Editor access limited to the existing
 `brentstees-com` Worker, not product-wide Admin. Do not add DNS Write or broader
 account administration. This is the intended least-privilege configuration;
@@ -50,7 +51,7 @@ successful main-branch run. A missing credential fails closed with a setup error
   whose commit is no longer main is skipped before uploading.
 - A small public `/deployment.json` exposes only the Git commit SHA. The smoke
   check requires that exact SHA, a working homepage, a real 404, and the www
-  redirect. A green build alone does not establish a successful deployment.
+  redirect. It also checks the Earth View landing, support, and privacy pages. A green build alone does not establish a successful deployment.
 - If credentials were missing, add them and use **Actions → CI → Run workflow →
   main**. This reruns all checks; dispatches against other branches do not deploy.
 - If verification fails after Wrangler succeeds, the site may already have
