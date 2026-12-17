@@ -109,7 +109,7 @@ export const projects: Project[] = [
   },
 ];
 
-// Historical outcomes from Brent's owner-provided July 2026 resume.
+// Historical outcomes from Brent's owner-provided career accounts.
 // These are not assertions about his current title, direct reports, or all-platform coverage.
 export const careerHighlights = [
   {
@@ -118,14 +118,14 @@ export const careerHighlights = [
     detail: 'Led four engineering teams totaling 24 engineers supporting the Sitch Video Platform.',
   },
   {
-    metric: 'One month to days',
-    title: 'Release testing',
-    detail: 'Reduced release testing time through automation and delivery-workflow improvements.',
+    metric: '50% → near zero',
+    title: 'Failed deployments',
+    detail: 'Reduced failed deployments over three years through engineering enablement, automation, and integrated quality practices.',
   },
   {
-    metric: 'Approximately 75%',
-    title: 'Automated unit test coverage',
-    detail: 'Increased automated unit test coverage from near zero to approximately 75%.',
+    metric: '150+ engineers',
+    title: 'Developing people',
+    detail: 'Trained and career-coached engineers over nine years at Catalyte; an estimated 25–30% progressed from apprentice to technical lead.',
   },
 ];
 
@@ -136,14 +136,14 @@ export const capabilities = [
     build: 'Multi-agent orchestration, MCP servers and tools, context policy, routing, and evaluation harnesses for prompts and instructions.',
   },
   {
-    title: 'CSS & UX architecture',
-    lead: 'Hundreds of sites designed, built, and shipped. Clear hierarchy, reusable patterns, and critical flows treated as one system.',
+    title: 'Product & design systems',
+    lead: 'Customer discovery, product design, and reusable component systems that let engineers focus on product behavior rather than rebuilding interfaces.',
     build: 'Token-driven design systems, fluid type, container queries, :has()-driven state, and motion that respects reduced-motion users.',
   },
   {
-    title: 'Creative direction',
-    lead: 'Setting the bar for craft across a team — a point of view on quality that people can recognize and repeat.',
-    build: 'Turning a direction into constraints: type scales, spacing systems, component contracts, and review criteria.',
+    title: 'Applied AI & product engineering',
+    lead: 'Start with the operational problem, not the model. Learn from customers and shorten the feedback loop as real-world evidence accumulates.',
+    build: 'Predictive modeling, object detection, serverless analytics, and custom analytical logic refined against operational data.',
   },
   {
     title: 'Scaling web apps',
@@ -161,6 +161,8 @@ export const principles = [
   ['Context before prescription', 'Understand the system, its constraints, and the people inside it before choosing the mechanism.'],
   ['Make the right path easier', 'Good enablement turns quality into the path of least resistance, not another checklist.'],
   ['Feedback is a product surface', 'The speed and clarity of learning shape the quality of every decision that follows.'],
+  ['Innovation belongs in delivery', 'Make room to improve the way we work: share useful experiments, turn repeated tasks into deterministic automation, and evolve reusable agent skills together.'],
+  ['Quality starts with intent', 'Derive specifications from product goals, including non-functional requirements. Every developer owns verification, and agent output must be checked against that intent.'],
 ];
 
 // ---- Console knowledge base -------------------------------------------------
@@ -170,7 +172,7 @@ export const kb: KbEntry[] = [
   {
     id: 'overview',
     keys: ['who', 'brent', 'about', 'summary', 'background', 'overview', 'introduce', 'tldr', 'yourself'],
-    answer: 'Brent combines engineering leadership experience with hands-on product and automation work. He pairs team leadership and creative direction with hands-on work: CSS and UX architecture, and the AI workflows that help web apps scale.',
+    answer: 'Brent combines 28 years of product engineering with 12 years of engineering leadership. His work spans product discovery, applied AI, design systems, cloud application delivery, and developing engineers.',
     cite: '#about', citeLabel: 'About',
   },
   {
@@ -206,7 +208,7 @@ export const kb: KbEntry[] = [
   {
     id: 'creative',
     keys: ['creative', 'direction', 'director', 'brand', 'craft', 'quality', 'taste', 'art'],
-    answer: 'As a creative director he sets the bar for craft across a team, then turns that direction into constraints others can apply: type scales, spacing systems, component contracts, and review criteria.',
+    answer: 'He brings creative direction and product design experience to engineering: reusable component contracts, explicit requirements, and review criteria that make quality repeatable.',
     cite: '#capabilities', citeLabel: 'Capabilities',
   },
   {
