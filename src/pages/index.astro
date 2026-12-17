@@ -8,7 +8,7 @@ import { links, projects, capabilities, careerHighlights, principles, kb, sugges
 
 const title = 'Brent Stees · Hands-On Engineering Leadership & AI-Accelerated Delivery';
 const description =
-  'Hands-on engineering leadership, developer experience, and AI-assisted delivery. Explore working projects, engineering decisions, and verification evidence.';
+  'Product engineering, people-centered leadership, and AI-accelerated delivery. Explore working projects, engineering decisions, and verification evidence.';
 const allNav = [
   ['console', 'Console'],
   ['about', 'About'],
@@ -153,18 +153,13 @@ const byId = (p: (typeof projects)[number]) => Object.fromEntries(p.nodes.map((n
           <h2 class="kicker mono" id="about-title">{num('about')} · About</h2>
           <div class="prose">
             <p class="lede">
-              I love building software and helping the people around me grow. I’ve led engineering teams, coached
-              technical leaders and built enablement practices around testing, observability and delivery. I stay
-              close to the work, bringing hands-on problem solving and a focus on helping teams do their best work.
+              I’m driven by curiosity: how things work, how they could work better, and how people grow into the engineers they want to become. Over 28 years of product engineering, including 12 years in engineering leadership, I’ve worked across customer discovery, design, implementation, and production. I still build software because staying close to the work makes me a better leader.
             </p>
             <p data-lens="lead">
-              Lately the work is about operating models for human-and-agent teams: where AI accelerates delivery, where
-              humans must decide, and how to make that boundary explicit, reviewable, and repeatable.
+              My focus is helping engineers grow while making innovation part of everyday delivery. As AI changes the way we work, I help people evolve their own practices, share what they learn, and build a culture where every developer owns quality.
             </p>
             <p data-lens="build">
-              My public work leans on explicit contracts: MCP tools, versioned asset sync, deterministic indexes, and
-              evaluation harnesses for agent instructions. If an agent workflow can't be observed and tested, it isn't
-              finished.
+              I build products and the systems that help engineers deliver them. My current experiments combine explicit specifications, reusable agents and skills, deterministic automation, and human verification. If an agent workflow can't be observed and tested, it isn't finished.
             </p>
             <p class="cta-row">
               <a class="button" href="#work">Explore the evidence <span aria-hidden="true">↓</span></a>
@@ -182,7 +177,7 @@ const byId = (p: (typeof projects)[number]) => Object.fromEntries(p.nodes.map((n
         <section id="experience" aria-labelledby="experience-title">
           <h2 class="kicker mono" id="experience-title">{num('experience')} · Experience</h2>
           <p class="cta-line">Engineering enablement, with results.</p>
-          <p class="muted">Selected outcomes from my engineering leadership work at Skyline Technology Solutions.</p>
+          <p class="muted">Selected outcomes from my engineering leadership and talent development work.</p>
           <ol class="career-highlights">
             {careerHighlights.map((highlight) => (
               <li>
@@ -202,8 +197,7 @@ const byId = (p: (typeof projects)[number]) => Object.fromEntries(p.nodes.map((n
               people with no prior experience become web developers.
               <a href="https://technical.ly/software-development/reallist-engineers-software-most-influential/">Read the 2021 recognition</a>.</p>
             <p><a href={links.linkedin}>Career history on LinkedIn</a></p>
-            <p>That same approach shapes my public projects: make expectations explicit, shorten feedback loops,
-              and verify what changed. The projects below show how I apply those principles to AI-assisted engineering.</p>
+            <p>My applied AI work predates generative AI: from predictive candidate assessment models with shorter feedback loops to video-health analytics that reached full customer deployment within a year. I’m interested in the product value of AI, not just the technology. That same curiosity shapes the public projects below, which are separate from my employer’s systems.</p>
           </div>
         </section>
 
@@ -325,8 +319,7 @@ const byId = (p: (typeof projects)[number]) => Object.fromEntries(p.nodes.map((n
           <h2 class="kicker mono" id="contact-title">{num('contact')} · Contact</h2>
           <p class="cta-line">Let’s compare notes.</p>
           <p class="muted">
-            I enjoy conversations about developer experience, engineering enablement, and AI-assisted delivery,
-            and how we help people and teams do their best work.
+            I enjoy conversations about product engineering, developing technical leaders, applied AI, and the systems that help people and teams do their best work.
           </p>
           <p class="cta-row">
             <a class="button" href={links.linkedin}>Connect on LinkedIn <span aria-hidden="true">↗</span></a>
