@@ -1,0 +1,59 @@
+---
+import DigestLayout from '../../layouts/DigestLayout.astro';
+import { sentinel } from '../../data/sentinel';
+---
+
+<DigestLayout
+  title={sentinel.title}
+  description={sentinel.description}
+  canonicalPath={sentinel.url}
+  publicationDate={sentinel.publicationDate}
+  pageType="article"
+>
+  <article class="digest-issue">
+    <header class="digest-issue-head">
+      <nuk-breadcrumbs class="digest-crumbs mono">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/digest/">AI engineering brief</a></li>
+          <li aria-current="page">Announcement</li>
+        </ol>
+      </nuk-breadcrumbs>
+      <p class="kicker mono">Announcement · <time datetime="2026-12-28">December 28, 2026</time></p>
+      <h1>{sentinel.title}</h1>
+      <p class="digest-deck">{sentinel.description}</p>
+    </header>
+    <div class="digest-issue-body">
+      <div class="digest-prose">
+        <p>A comment in a source file can look like an instruction to an AI assistant.
+          A project README, a configuration file or a newly installed skill can carry the same risk.</p>
+        <p>Development has begun on <a href="https://github.com/bstees/ai-native/tree/3f510908a9eef92dc88694078f78be1fe7c93343/projects/sentinel">Sentinel Foundation</a>,
+          a security subsystem in AI Native designed to flag potential prompt injection.</p>
+        <h2>What inspired Sentinel</h2>
+        <ul>
+          <li><a href="https://github.com/NVIDIA/SkillSpector">NVIDIA SkillSpector</a> for threat classification and risk detection</li>
+          <li><a href="https://github.com/cisco-ai-defense/skill-scanner">Cisco Skill Scanner</a> for combining multiple detection techniques</li>
+          <li><a href="https://kalarislabs.com/research/skill-doctor">Skill Doctor</a> for deterministic, offline analysis</li>
+          <li><a href="https://github.com/getagentseal/agentseal">AgentSeal</a> for continuous monitoring and content integrity</li>
+        </ul>
+        <h2>What makes Sentinel different</h2>
+        <p>Checking a skill before installation addresses one point of exposure. What happens
+          when a suspicious instruction is already in the repository?</p>
+        <p>Sentinel applies the same rules to repository files and to text supplied directly as a prompt.
+          The first implementation uses Go and rootless Podman. Before reading any material,
+          the scanner checks that its isolation and permissions meet the required limits.
+          If those checks fail, it stops.</p>
+        <p>The scan runs locally without executing the files or sending them to an AI model.
+          The team will also use Sentinel to inspect its own development work.</p>
+        <h2>What’s next</h2>
+        <p>A clean scan means the configured rules found no matches. It can still miss a threat.
+          Testing will examine what the scanner catches, how often it flags harmless material,
+          whether isolation holds and how easy it is to use.</p>
+        <p>We’ll report back once Sentinel has been thoroughly tested and its viability established.</p>
+        <p>In related work, <a href="https://github.com/bstees/ai-native/pull/9">AI Native PR #9</a> tests
+          whether the system blocks an agent run and reports both problems when required context
+          inheritance and read-only enforcement are unavailable together.</p>
+      </div>
+    </div>
+  </article>
+</DigestLayout>

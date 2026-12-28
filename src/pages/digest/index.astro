@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import DigestCard from '../../components/DigestCard.astro';
+import { sentinel } from '../../data/sentinel';
 import DigestLayout from '../../layouts/DigestLayout.astro';
 
 const issues = (await getCollection('digests')).sort(
@@ -48,11 +49,23 @@ const topicCounts = [...issues.reduce((counts, issue) => {
 
   <section class="digest-archive" aria-labelledby="archive-title">
     <div class="digest-section-head">
-      <h2 id="archive-title">All issues</h2>
+      <h2 id="archive-title">Issues and announcements</h2>
       <p class="mono muted">Newest first · original issue dates preserved</p>
     </div>
     <div class="digest-grid">
-      {issues.map((entry) => <DigestCard entry={entry} />)}
+      {[...issues, { data: sentinel }].sort((a, b) =>
+        b.data.publicationDate.valueOf() - a.data.publicationDate.valueOf()
+      ).map((entry) => 'id' in entry ? <DigestCard entry={entry} /> : (
+        <article class="digest-card">
+          <p class="digest-card-meta mono">
+            <span>Project news</span>
+            <time datetime="2026-12-28">December 28, 2026</time>
+          </p>
+          <h2><a href={entry.data.url}>Announcement: {entry.data.title}</a></h2>
+          <p>{entry.data.description}</p>
+          <a class="digest-card-link mono" href={entry.data.url}>Read announcement <span aria-hidden="true">↗</span></a>
+        </article>
+      ))}
     </div>
   </section>
 </DigestLayout>

@@ -24,7 +24,16 @@ const homeLink = (page: Page) => page.getByRole('banner').getByRole('link', { na
 // light DOM, so link queries start from the host element.
 const findingsNav = (page: Page) => page.locator('nuk-nav.digest-toc');
 const crumbs = (page: Page) => page.locator('nuk-breadcrumbs');
-const firstIssueLink = (page: Page) => page.locator('.digest-card h2 a').first();
+const firstIssueLink = (page: Page) => page.locator('.digest-card h2 a[href^="/digest/"]').first();
+
+test('Sentinel has a dated announcement separate from numbered briefs', async ({ page }) => {
+  await page.goto('/digest/');
+  await page.getByRole('link', { name: 'Announcement: Development has begun on Sentinel' }).click();
+  await expect(page).toHaveURL(/\/announcements\/sentinel\/$/);
+  await expect(page.locator('h1')).toHaveText('Development has begun on Sentinel');
+  await expect(page.locator('article time')).toHaveAttribute('datetime', '2026-12-28');
+  await expect(page.getByRole('link', { name: 'AI Native PR #9' })).toHaveAttribute('href', 'https://github.com/bstees/ai-native/pull/9');
+});
 
 test.beforeEach(async ({ page }) => {
   // The site drops transitions under reduced motion, which keeps style assertions deterministic.

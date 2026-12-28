@@ -4,7 +4,7 @@ import { GET as getDigestSitemap } from './digest/sitemap.xml';
 export async function GET(context: { site?: URL }) {
   const base = context.site ?? new URL('https://brentstees.com');
   const escapeXml = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-  const pages = ['/', '/work/nuk/'].map((path) =>
+  const pages = ['/', '/work/nuk/', '/announcements/sentinel/'].map((path) =>
     `<url><loc>${escapeXml(new URL(path, base).href)}</loc></url>`).join('');
   const digest = await getDigestSitemap(context);
   const xml = (await digest.text()).replace('</urlset>', `${pages}</urlset>`);
